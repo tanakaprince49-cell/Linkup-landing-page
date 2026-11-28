@@ -30,10 +30,10 @@ export const AboutFounder: React.FC<AboutFounderProps> = ({ asPage = false }) =>
     },
     {
       name: 'LinkedIn',
-      handle: 'Tanaka Gaadzikwa',
-      description: 'Founder updates, big ideas & startup matchmaking',
-      url: 'https://www.linkedin.com/in/tanaka-gaadzikwa-linkup/',
-      ctaText: 'Say hello on LinkedIn',
+      handle: 'tanaka-gaadzikwa-a7bb1335b',
+      description: 'Founder updates, ~2,500 followers & startup matchmaking',
+      url: 'https://www.linkedin.com/in/tanaka-gaadzikwa-a7bb1335b/',
+      ctaText: 'Connect on LinkedIn',
       badgeColor: 'border-[#0A66C2]/30 bg-[#0A66C2]/10 text-[#0A66C2]',
       icon: (
         <svg className="w-7 h-7 shrink-0 fill-[#0A66C2]" viewBox="0 0 24 24">
@@ -220,18 +220,19 @@ export const AboutFounder: React.FC<AboutFounderProps> = ({ asPage = false }) =>
         >
           <meta itemProp="additionalName" content="Prince" />
           <meta itemProp="birthDate" content="2010-11-20" />
-          <meta itemProp="nationality" content="Zimbabwe" />
+          <meta itemProp="nationality" content="Zimbabwean" />
           <link itemProp="url" href="https://www.linkupbuild.com/founder" />
           <link itemProp="mainEntityOfPage" href="https://www.linkupbuild.com/founder" />
           <link itemProp="sameAs" href="https://www.tanakagaadzikwa.com/" />
-          <link itemProp="sameAs" href="https://www.linkedin.com/in/tanaka-gaadzikwa-linkup/" />
+          <link itemProp="sameAs" href="https://tanakagaadzikwa.com" />
+          <link itemProp="sameAs" href="https://www.linkedin.com/in/tanaka-gaadzikwa-a7bb1335b/" />
           <link itemProp="sameAs" href="https://x.com/TGaadzikwa" />
           <link itemProp="sameAs" href="https://instagram.com/talala2694" />
           <link itemProp="sameAs" href="https://youtube.com/@neverletbrocook0" />
           <link itemProp="sameAs" href="https://github.com/tanakaprince49-cell" />
           <link itemProp="sameAs" href="https://t.me/tanaka_93" />
-          <meta itemProp="disambiguatingDescription" content="Young entrepreneur, tech founder, and CEO of LINKUP born November 20, 2010 in Harare, Zimbabwe. Known globally as the Startup Cupid and The Minister of AI." />
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <meta itemProp="disambiguatingDescription" content="Zimbabwean technology entrepreneur, AI product builder, software developer, Founder & CEO of LINKUP, and Founder of Linky AI, based in Harare, Zimbabwe. Known as Startup Cupid and The Minister of AI." />
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             
             {/* Avatar & Badges */}
             <div className="lg:col-span-4 flex flex-col items-center text-center space-y-4">
@@ -239,7 +240,7 @@ export const AboutFounder: React.FC<AboutFounderProps> = ({ asPage = false }) =>
                 <figure itemProp="image" itemScope itemType="https://schema.org/ImageObject" className="m-0 w-36 h-36 sm:w-44 sm:h-44 rounded-3xl bg-gradient-to-br from-[#FBE618]/30 via-slate-800 to-black p-1 border-2 border-[#FBE618]/50 shadow-[0_0_40px_rgba(251,230,24,0.3)] flex items-center justify-center overflow-hidden">
                     <img
                       src="https://i.ibb.co/pvvN63sV/20260526-181511.webp"
-                      alt="Tanaka Gaadzikwa - Young Founder and CEO of LINKUP (The Startup Cupid & Minister of AI)"
+                      alt="Tanaka Gaadzikwa - Technology Entrepreneur, AI Product Builder, and Founder & CEO of LINKUP"
                       title="Tanaka Gaadzikwa — Founder & CEO of LINKUP"
                       itemProp="contentUrl"
                       width={1134}
@@ -249,7 +250,7 @@ export const AboutFounder: React.FC<AboutFounderProps> = ({ asPage = false }) =>
                       decoding="async"
                       className="w-full h-full object-cover rounded-[22px] transform hover:scale-105 transition-transform duration-500"
                     />
-                  <meta itemProp="caption" content="Portrait of Tanaka Gaadzikwa, Young founder and CEO of LINKUP (Startup Cupid, Minister of AI), Harare Zimbabwe." />
+                  <meta itemProp="caption" content="Portrait of Tanaka Gaadzikwa, Zimbabwean technology entrepreneur, AI product builder, and Founder & CEO of LINKUP (Startup Cupid, The Minister of AI), based in Harare, Zimbabwe." />
                 </figure>
                 <div className="absolute -bottom-2 -right-2 bg-[#25D366] text-black p-1.5 rounded-full border-2 border-[#05070D] shadow-lg" title="Verified Founder - Tanaka Gaadzikwa">
                   <CheckCircle2 className="w-4 h-4 text-white" />
@@ -261,7 +262,7 @@ export const AboutFounder: React.FC<AboutFounderProps> = ({ asPage = false }) =>
                   Tanaka Gaadzikwa
                 </h3>
                 <p itemProp="jobTitle" className="text-sm font-medium text-[#FBE618] mt-0.5">
-                  Founder & Chief Executive Officer of LINKUP
+                  Founder &amp; CEO of LINKUP • AI Product Builder
                 </p>
                 <div className="flex items-center justify-center gap-1.5 text-xs text-slate-400 mt-2">
                   <MapPin className="w-3.5 h-3.5 text-red-400" />
@@ -269,75 +270,89 @@ export const AboutFounder: React.FC<AboutFounderProps> = ({ asPage = false }) =>
                 </div>
               </div>
 
-              {/* Founder Badges & Monikers */}
+              {/* Recognizable Titles & Nicknames */}
               <div className="flex flex-wrap gap-2 justify-center pt-2">
                 <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#FBE618]/15 text-[#FBE618] border border-[#FBE618]/30 flex items-center gap-1.5">
                   <Heart className="w-3 h-3 text-[#FBE618]" />
-                  The Startup Cupid
+                  Startup Cupid
                 </span>
                 <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#00C2FF]/15 text-[#00C2FF] border border-[#00C2FF]/30 flex items-center gap-1.5">
                   <Award className="w-3 h-3 text-[#00C2FF]" />
                   The Minister of AI
                 </span>
                 <span className="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                  15-Year-Old Entrepreneur
+                  Software Developer
                 </span>
+              </div>
+
+              {/* Roles & Affiliations Summary */}
+              <div className="w-full text-left p-4 rounded-2xl bg-white/[0.02] border border-white/10 space-y-2 mt-2">
+                <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#FBE618]">
+                  Roles &amp; Affiliations
+                </div>
+                <ul className="space-y-1.5 text-xs text-slate-300">
+                  <li><strong className="text-white">Founder &amp; CEO</strong> of LINKUP</li>
+                  <li><strong className="text-white">Founder</strong> of Linky AI (LINKUP&apos;s AI matchmaking assistant)</li>
+                  <li><strong className="text-white">AI Product Builder</strong> &amp; <strong className="text-white">Software Developer</strong></li>
+                  <li><strong className="text-white">Technology Entrepreneur</strong></li>
+                  <li><strong className="text-white">Scout</strong> at LvlUp Ventures <span className="text-slate-400">(subject to confirmation)</span></li>
+                </ul>
               </div>
             </div>
 
-            {/* Narrative & Mission */}
+            {/* Official Description, Biography & Knowledge Profile */}
             <div className="lg:col-span-8 space-y-5 text-slate-200">
               <div className="space-y-3">
                 <h4 className="text-lg font-bold text-white font-display flex items-center gap-2">
-                  <span>Who Made It Their Mission To Find Your Person?</span>
+                  <span>About Tanaka Gaadzikwa — Official Biography</span>
                 </h4>
-                <p className="text-sm sm:text-base leading-relaxed text-slate-300" itemProp="description">
-                  <strong className="text-white font-semibold">Tanaka Gaadzikwa</strong> (full name <strong className="text-white font-semibold">Tanaka Prince Gaadzikwa</strong>, born November 20, 2010) is a Young entrepreneur, tech founder, and CEO of <strong className="text-[#FBE618] font-semibold">LINKUP</strong> living and building technology in <strong className="text-white font-semibold">Harare, Zimbabwe</strong>. Known globally as the <em className="text-[#FBE618] not-italic font-semibold">"Startup Cupid"</em> and <em className="text-[#00C2FF] not-italic font-semibold">"The Minister of AI"</em>.
+                <p className="text-sm sm:text-base leading-relaxed text-white font-medium bg-white/[0.03] border border-white/10 rounded-2xl p-4" itemProp="description">
+                  Tanaka Gaadzikwa is best described as a technology entrepreneur and AI builder, known for founding LINKUP and developing AI-powered products that aim to connect people, unlock opportunities and make technology more accessible.
                 </p>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-1.5">
-                  <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#FBE618]">
-                    • Age & Role
-                  </div>
-                  <p className="text-xs sm:text-sm text-slate-300 leading-normal">
-                    <strong className="text-white">15-year-old founder and Chief Executive Officer of LINKUP</strong> (also widely recognized across the startup community as the <em className="text-[#FBE618] not-italic font-semibold">"startup Cupid"</em> and <em className="text-[#00C2FF] not-italic font-semibold">"the minister of AI"</em>).
+                <div className="space-y-2.5 text-sm leading-relaxed text-slate-300">
+                  <p>
+                    <strong className="text-white font-semibold">Tanaka Gaadzikwa</strong> is a Zimbabwean technology entrepreneur, software developer and founder of <strong className="text-[#FBE618] font-semibold">LINKUP</strong>. He is focused on building technology products, exploring artificial intelligence and creating opportunities for founders and builders around the world.
                   </p>
-                </div>
-
-                <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-1.5">
-                  <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#00C2FF]">
-                    • What LINKUP Does
-                  </div>
-                  <p className="text-xs sm:text-sm text-slate-300 leading-normal">
-                    An <strong className="text-white">AI-driven platform</strong> starring <strong className="text-white">Linky</strong>, built to help developers, designers, founders, and students meet the co-founder or collaborator who makes solo building feel like a bad ex.
+                  <p>
+                    He founded <strong className="text-white font-semibold">LINKUP</strong>, an AI-powered networking platform designed to connect ambitious individuals through intelligent matchmaking. Its AI assistant, <strong className="text-[#00C2FF] font-semibold">Linky AI</strong>, helps users discover relevant people, collaborators and opportunities.
+                  </p>
+                  <p>
+                    His interests include artificial intelligence, AI agents, software engineering, product development, automation and entrepreneurship. Based in <strong className="text-white font-semibold">Harare, Zimbabwe</strong>, Tanaka is passionate about demonstrating that innovative technology companies can be built from emerging markets and that talent is not limited by geography.
                   </p>
                 </div>
               </div>
 
-              <dl className="grid grid-cols-2 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-white/[0.02] border border-white/10 text-xs">
+              {/* Public Knowledge Profile Core Facts */}
+              <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 rounded-2xl bg-white/[0.02] border border-white/10 text-xs">
                 <div>
                   <dt className="text-slate-400 font-mono uppercase text-[10px]">Full Name</dt>
                   <dd className="text-white font-semibold mt-0.5">Tanaka Prince Gaadzikwa</dd>
                 </div>
                 <div>
-                  <dt className="text-slate-400 font-mono uppercase text-[10px]">Born</dt>
-                  <dd className="text-white font-semibold mt-0.5">November 20, 2010</dd>
+                  <dt className="text-slate-400 font-mono uppercase text-[10px]">Country</dt>
+                  <dd className="text-white font-semibold mt-0.5">Zimbabwe</dd>
+                </div>
+                <div>
+                  <dt className="text-slate-400 font-mono uppercase text-[10px]">Current Base</dt>
+                  <dd className="text-white font-semibold mt-0.5">Harare, Zimbabwe</dd>
                 </div>
                 <div>
                   <dt className="text-slate-400 font-mono uppercase text-[10px]">Nationality</dt>
                   <dd className="text-white font-semibold mt-0.5">Zimbabwean</dd>
                 </div>
                 <div>
-                  <dt className="text-slate-400 font-mono uppercase text-[10px]">Based In</dt>
-                  <dd className="text-white font-semibold mt-0.5">Harare, Zimbabwe</dd>
+                  <dt className="text-slate-400 font-mono uppercase text-[10px]">Birthplace</dt>
+                  <dd className="text-slate-300 font-medium mt-0.5">Not publicly confirmed</dd>
                 </div>
                 <div>
-                  <dt className="text-slate-400 font-mono uppercase text-[10px]">Organization</dt>
-                  <dd className="text-white font-semibold mt-0.5" itemProp="worksFor" itemScope itemType="https://schema.org/Organization" itemID="https://www.linkupbuild.com/#organization">
-                    <span itemProp="name">LINKUP</span>
+                  <dt className="text-slate-400 font-mono uppercase text-[10px]">Languages</dt>
+                  <dd className="text-white font-semibold mt-0.5">
+                    <span itemProp="knowsLanguage">English</span> &amp; <span itemProp="knowsLanguage">Shona</span>
                   </dd>
+                </div>
+                <div>
+                  <dt className="text-slate-400 font-mono uppercase text-[10px]">Education</dt>
+                  <dd className="text-white font-semibold mt-0.5">Secondary education in Zimbabwe</dd>
                 </div>
                 <div>
                   <dt className="text-slate-400 font-mono uppercase text-[10px]">Known As</dt>
@@ -347,9 +362,76 @@ export const AboutFounder: React.FC<AboutFounderProps> = ({ asPage = false }) =>
                 </div>
               </dl>
 
+              {/* Known For & Notable Milestones */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2.5">
+                  <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#FBE618]">
+                    Known For
+                  </div>
+                  <ul className="space-y-2 text-xs text-slate-300 leading-relaxed list-disc pl-4">
+                    <li>Founding <strong className="text-white">LINKUP</strong>, an AI-powered networking platform connecting founders, developers, designers and ambitious builders.</li>
+                    <li>Building <strong className="text-white">Linky AI</strong>, an AI matchmaking assistant designed to help people discover valuable connections and opportunities.</li>
+                    <li>Advocating for overlooked founders and builders, particularly those from emerging markets.</li>
+                    <li>Exploring practical applications of AI agents, AI automation and software engineering.</li>
+                  </ul>
+                </div>
+
+                <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2.5">
+                  <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#00C2FF]">
+                    Notable Milestones
+                  </div>
+                  <ul className="space-y-2 text-xs text-slate-300 leading-relaxed list-disc pl-4">
+                    <li>Founded and developed <strong className="text-white">LINKUP</strong> independently.</li>
+                    <li>Built an AI-powered matchmaking engine called <strong className="text-white">Linky</strong>.</li>
+                    <li>Launched <strong className="text-white">LINKUP</strong> on Google Play.</li>
+                    <li>Built a community of <strong className="text-white">77+ active founders</strong> on LINKUP.</li>
+                    <li>Built a professional audience of approximately <strong className="text-white">2,500 LinkedIn followers</strong>.</li>
+                    <li>Received an invitation to speak at <strong className="text-white">PromptHall&apos;s November 2026 virtual seminar</strong>.</li>
+                  </ul>
+                </div>
+              </div>
+
+              {/* Areas of Expertise & Associated Entities */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/10 space-y-2">
+                  <div className="text-xs font-mono font-bold uppercase tracking-wider text-slate-300">
+                    Areas of Expertise
+                  </div>
+                  <p className="text-xs text-slate-300 leading-relaxed">
+                    <span itemProp="knowsAbout">Artificial Intelligence</span> &middot;{' '}
+                    <span itemProp="knowsAbout">AI Agents</span> &middot;{' '}
+                    <span itemProp="knowsAbout">AI Automation</span> &middot;{' '}
+                    <span itemProp="knowsAbout">Software Development</span> &middot;{' '}
+                    <span itemProp="knowsAbout">Startup Building</span> &middot;{' '}
+                    <span itemProp="knowsAbout">Product Development</span> &middot;{' '}
+                    <span itemProp="knowsAbout">AI-Powered Networking</span> &middot;{' '}
+                    <span itemProp="knowsAbout">Entrepreneurship</span> &middot;{' '}
+                    <span itemProp="knowsAbout">Technology Innovation</span> &middot;{' '}
+                    <span itemProp="knowsAbout">Community Building</span>
+                  </p>
+                </div>
+
+                <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/10 space-y-2">
+                  <div className="text-xs font-mono font-bold uppercase tracking-wider text-slate-300">
+                    Associated Entities
+                  </div>
+                  <ul className="space-y-1.5 text-xs text-slate-300">
+                    <li itemProp="worksFor" itemScope itemType="https://schema.org/Organization" itemID="https://www.linkupbuild.com/#organization">
+                      <strong className="text-white" itemProp="name">LINKUP</strong> — Company founded by Tanaka Gaadzikwa.
+                    </li>
+                    <li>
+                      <strong className="text-white">Linky AI</strong> — AI matchmaking assistant developed for LINKUP.
+                    </li>
+                    <li itemProp="affiliation" itemScope itemType="https://schema.org/Organization">
+                      <strong className="text-white" itemProp="name">LvlUp Ventures</strong> — Venture ecosystem affiliation <span className="text-slate-400">(subject to confirmation)</span>.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
               <div className="p-4 rounded-2xl bg-gradient-to-r from-[#FBE618]/10 via-[#00C2FF]/10 to-transparent border border-[#FBE618]/20 flex items-center justify-between flex-wrap gap-3">
                 <div className="text-xs text-slate-300">
-                  Want to build something or scheme with Tanaka? Say hi through any official channel below. Your next great partnership could start with one slightly nervous message.
+                  Want to collaborate or connect with Tanaka Gaadzikwa? Reach out through any verified official channel below.
                 </div>
                 <a
                   href="https://wa.me/263780011810"

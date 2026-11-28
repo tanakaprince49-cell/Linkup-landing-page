@@ -165,7 +165,7 @@ export const Navbar: React.FC<NavbarProps> = ({ isDarkMode, onToggleTheme }) => 
 
                   {/* LinkedIn */}
                   <a
-                    href="https://www.linkedin.com/in/tanaka-gaadzikwa-linkup/"
+                    href="https://www.linkedin.com/in/tanaka-gaadzikwa-a7bb1335b/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-white/10 text-white transition-colors text-sm font-medium"

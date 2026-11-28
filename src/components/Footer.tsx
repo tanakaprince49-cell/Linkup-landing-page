@@ -109,7 +109,7 @@ export const Footer: React.FC = () => {
 
               {/* LinkedIn */}
               <a 
-                href="https://www.linkedin.com/in/tanaka-gaadzikwa-linkup/" 
+                href="https://www.linkedin.com/in/tanaka-gaadzikwa-a7bb1335b/" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-[#0A66C2]/40 text-slate-200 hover:text-white transition-all group"

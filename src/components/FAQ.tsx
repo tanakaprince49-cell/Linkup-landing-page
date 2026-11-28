@@ -8,15 +8,15 @@ const faqCategories = [
     questions: [
       { 
         q: "Who is the person determined to find your co-founder?",
-        a: "Tanaka Gaadzikwa is a 15-year-old entrepreneur and tech founder in Harare, Zimbabwe, and the Founder and CEO of LINKUP. Known as the 'startup Cupid' and 'the minister of AI', he built this for the moment you finally meet someone and think, “Oh. Building together could actually work.”"
+        a: "Tanaka Gaadzikwa is a Zimbabwean technology entrepreneur, AI product builder, software developer, Founder & CEO of LINKUP, and Founder of Linky AI based in Harare, Zimbabwe. Known as the 'Startup Cupid' and 'The Minister of AI', he built LINKUP to help founders, developers, designers, and ambitious builders discover valuable connections and opportunities."
       },
       { 
         q: "So LINKUP finds your missing piece?",
-        a: "Yes. LINKUP and its AI assistant, Linky, help developers, designers, founders, and students meet co-founders, technical partners, and collaborators who complement their skills. You bring the idea; we help you find the person who makes it stronger."
+        a: "Yes. LINKUP and its AI matchmaking assistant, Linky AI, help developers, designers, founders, and students meet co-founders, technical partners, and collaborators who complement their skills. You bring the idea; we help you find the person who makes it stronger."
       },
       { 
         q: "Want to say hi to Tanaka or start something together?",
-        a: "Go say hi. Reach Tanaka on WhatsApp at 0780011810 (+263780011810), LinkedIn at https://www.linkedin.com/in/tanaka-gaadzikwa-linkup/, Telegram at @tanaka_93, or email tanakaprince49@gmail.com. Great partnerships have started with less courage than that."
+        a: "Go say hi. Reach Tanaka on WhatsApp at 0780011810 (+263780011810), LinkedIn at https://www.linkedin.com/in/tanaka-gaadzikwa-a7bb1335b/, Telegram at @tanaka_93, or email tanakaprince49@gmail.com. Great partnerships have started with less courage than that."
       },
       {
         q: "How does your future person discover you?",
