@@ -24,6 +24,7 @@ import { SoloFounderWarning } from './components/SoloFounderWarning';
 import { LandingBlogsSection } from './components/LandingBlogsSection';
 import { LandingBlogIndexPage, LandingBlogPostPage } from './components/LandingBlogPages';
 import { LaunchFilm } from './components/LaunchFilm';
+import { LinkupPage, LinkyAiPage, ProjectsPage } from './components/EntityPages';
 
 const HomePage = () => (
   <>
@@ -178,6 +179,11 @@ export default function App() {
             <Route path="/directory" element={<DirectoryPage />} />
             <Route path="/founder" element={<FounderPage />} />
             <Route path="/about" element={<FounderPage />} />
+            <Route path="/linkup" element={<LinkupPage />} />
+            <Route path="/linky-ai" element={<LinkyAiPage />} />
+            <Route path="/linky" element={<LinkyAiPage />} />
+            <Route path="/projects" element={<ProjectsPage />} />
+            <Route path="/portfolio" element={<ProjectsPage />} />
             <Route path="/faq" element={<FAQPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

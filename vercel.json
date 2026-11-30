@@ -69,6 +69,30 @@
       "destination": "/blog/velocity/index.html"
     },
     {
+      "source": "/linkup",
+      "destination": "/linkup/index.html"
+    },
+    {
+      "source": "/linkup/",
+      "destination": "/linkup/index.html"
+    },
+    {
+      "source": "/linky-ai",
+      "destination": "/linky-ai/index.html"
+    },
+    {
+      "source": "/linky-ai/",
+      "destination": "/linky-ai/index.html"
+    },
+    {
+      "source": "/projects",
+      "destination": "/projects/index.html"
+    },
+    {
+      "source": "/projects/",
+      "destination": "/projects/index.html"
+    },
+    {
       "source": "/app/",
       "destination": "https://linkup-muqu.vercel.app/index.html"
     },

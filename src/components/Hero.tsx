@@ -23,7 +23,7 @@ export const Hero: React.FC = () => {
             className="text-4xl sm:text-6xl lg:text-7xl font-display font-extrabold tracking-tight text-white leading-[1.08]"
           >
             Your Person Is Out There. <br />
-            Go Meet Your{' '}
+            Meet Your{' '}
             <span className="relative inline-block">
               <span className="bg-gradient-to-r from-white via-[#FBE618] to-[#00C2FF] bg-clip-text text-transparent">
                 Startup Co-Founder
@@ -31,24 +31,8 @@ export const Hero: React.FC = () => {
               <svg className="absolute -bottom-2 left-0 w-full h-3 text-[#FBE618]/40" viewBox="0 0 100 12" preserveAspectRatio="none">
                 <path d="M0,0 Q50,12 100,0" fill="none" stroke="currentColor" strokeWidth="4" />
               </svg>
-            </span>{' '}
-            Before Someone Else Does.
+            </span>.
           </motion.h1>
-
-          {/* Sub-copy */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="max-w-2xl mx-auto space-y-3"
-          >
-            <p className="text-lg sm:text-xl text-white font-medium leading-relaxed">
-              Somewhere, someone with the skills you wish you had is looking for you too. Meanwhile, another two-person team is swapping ideas, shipping faster, and becoming the startup power couple you keep saying you do not have time to find.
-            </p>
-            <p className="text-sm sm:text-base text-slate-300 font-normal leading-relaxed">
-              You bring the obsession, the idea, and the slightly chaotic notes app. Linky finds the person who gets it. Tell Linkup Agent who is missing from your corner and meet technical, growth, and product co-founders before someone else gets to say, “We make such a great team.”
-            </p>
-          </motion.div>
 
           {/* Action CTA */}
           <motion.div

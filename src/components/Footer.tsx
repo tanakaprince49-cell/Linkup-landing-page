@@ -196,9 +196,13 @@ export const Footer: React.FC = () => {
               <li><a href="/blog/investors" className="hover:text-[#FBE618] transition-colors">04. Why Investors Reject Solo Risk</a></li>
               <li><a href="/blog/velocity" className="hover:text-[#FBE618] transition-colors">05. Two Founder Velocity</a></li>
               <li className="pt-1"><a href="/#builders" className="hover:text-[#FBE618] transition-colors">Public Builders Directory</a></li>
-              <li><a href="/#founder" className="hover:text-[#FBE618] transition-colors">About Tanaka Gaadzikwa</a></li>
+              <li><a href="/founder" className="hover:text-[#FBE618] transition-colors">About Tanaka Gaadzikwa</a></li>
+              <li><a href="/linkup" className="hover:text-[#FBE618] transition-colors">LINKUP AI Networking</a></li>
+              <li><a href="/linky-ai" className="hover:text-[#FBE618] transition-colors">Linky AI Assistant</a></li>
+              <li><a href="/projects" className="hover:text-[#FBE618] transition-colors">Projects &amp; Portfolio</a></li>
               <li><a href="/features" className="hover:text-[#FBE618] transition-colors">Platform Features</a></li>
               <li><a href="/faq" className="hover:text-[#FBE618] transition-colors">Frequently Asked Questions</a></li>
+              <li><a href="https://github.com/tanakaprince49-cell/" target="_blank" rel="noopener noreferrer" className="hover:text-[#FBE618] transition-colors">GitHub Portfolio</a></li>
               <li className="pt-2"><a href="/privacy" className="text-slate-500 hover:text-[#FBE618] transition-colors">Privacy Policy</a></li>
               <li><a href="/app/data-deletion" className="text-slate-500 hover:text-[#FBE618] transition-colors">Account &amp; Data Deletion</a></li>
               <li><button type="button" onClick={() => window.dispatchEvent(new Event('linkup:open-privacy-choices'))} className="text-slate-500 hover:text-[#FBE618] transition-colors">Privacy choices</button></li>

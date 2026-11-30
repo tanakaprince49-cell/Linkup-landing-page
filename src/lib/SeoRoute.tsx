@@ -2,16 +2,30 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { LANDING_BLOGS, LANDING_BLOG_INDEX_META } from '../data/landingBlogs';
 import { TANAKA_GALLERY_IMAGES } from '../data/tanakaGallery';
+import {
+  MASTER_SEO_KEYWORDS_META,
+  PROJECTS_PORTFOLIO,
+  SEO_KEYWORD_GROUPS,
+} from '../data/seoIdentity';
 
 // Per-route search metadata for the SPA: every crawlable page gets its own
-// title, description and canonical, duplicates point at their canonical twin,
-// and unknown URLs are genuine noindex 404s instead of duplicate homepages.
+// title, description, keywords, and canonical, duplicates point at their
+// canonical twin, and unknown URLs are genuine noindex 404s.
 const SITE = 'https://www.linkupbuild.com';
-const HOME_TITLE = 'LINKUP | Your Co-Founder Is Out There — Meet Them First';
-const HOME_DESC = 'Your future co-founder is out there meeting builders. Rude. Tell Linky who you need, find your perfect partner, and become the startup duo everyone else envies.';
+const HOME_TITLE = 'LINKUP by Tanaka Gaadzikwa | AI Co-Founder Networking';
+const HOME_DESC =
+  'LINKUP is an AI-powered networking and co-founder matching platform founded by Zimbabwean entrepreneur and businessman Tanaka Gaadzikwa in Harare, Zimbabwe, featuring Linky AI.';
 const INDEX_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
-type RouteMeta = { title: string; description: string; canonical: string; ogImage?: string; ogType?: string };
+type RouteMeta = {
+  title: string;
+  description: string;
+  canonical: string;
+  keywords?: string;
+  ogImage?: string;
+  ogType?: string;
+};
+
 const BLOG_ROUTES: Record<string, RouteMeta> = Object.fromEntries(
   LANDING_BLOGS.map((post) => [
     post.path,
@@ -19,6 +33,7 @@ const BLOG_ROUTES: Record<string, RouteMeta> = Object.fromEntries(
       title: post.seoTitle,
       description: post.seoDescription,
       canonical: SITE + post.path,
+      keywords: post.keywords.join(', '),
       ogImage: SITE + post.coverImage,
       ogType: 'article',
     },
@@ -26,48 +41,128 @@ const BLOG_ROUTES: Record<string, RouteMeta> = Object.fromEntries(
 );
 
 const ROUTES: Record<string, RouteMeta> = {
-  '/': { title: HOME_TITLE, description: HOME_DESC, canonical: SITE + '/' },
-  '/index.html': { title: HOME_TITLE, description: HOME_DESC, canonical: SITE + '/' },
+  '/': {
+    title: HOME_TITLE,
+    description: HOME_DESC,
+    canonical: SITE + '/',
+    keywords: MASTER_SEO_KEYWORDS_META,
+  },
+  '/index.html': {
+    title: HOME_TITLE,
+    description: HOME_DESC,
+    canonical: SITE + '/',
+    keywords: MASTER_SEO_KEYWORDS_META,
+  },
   '/blog': {
     title: LANDING_BLOG_INDEX_META.title,
     description: LANDING_BLOG_INDEX_META.description,
     canonical: SITE + '/blog',
+    keywords: [...SEO_KEYWORD_GROUPS.startupsAndAfrica, 'solo founder burnout', 'co-founder matching'].join(', '),
     ogImage: SITE + '/images/landingblog/burnout.webp',
   },
   ...BLOG_ROUTES,
   '/features': {
-    title: 'LINKUP Features — Everything You Need To Meet Your Person',
-    description: 'AI matchmaking, builder chemistry, daily picks, proof-of-work, private groups, and everything else you need to find a co-founder before someone else finds them first.',
+    title: 'LINKUP Features — AI Matchmaking, Linky AI & Builder Chemistry',
+    description:
+      'Explore AI matchmaking, Linky AI agent discovery, Builder League, Idea Deck AI analysis, and founder collaboration tools built by Tanaka Gaadzikwa.',
     canonical: SITE + '/features',
+    keywords: [...SEO_KEYWORD_GROUPS.linkupAndLinky, ...SEO_KEYWORD_GROUPS.aiDevelopment.slice(0, 10)].join(', '),
   },
   '/builders': {
-    title: 'Meet Your Future Favorite Builder on LINKUP',
-    description: 'Spin the globe and meet founders, engineers, designers, and operators who might complete your startup life. Your person could be one search away.',
+    title: 'Meet Founders, Developers & Builders on LINKUP',
+    description:
+      'Explore the global LINKUP builder directory to connect with startup founders, software developers, designers, and collaborators in Zimbabwe, Africa, and worldwide.',
     canonical: SITE + '/builders',
+    keywords: [...SEO_KEYWORD_GROUPS.linkupAndLinky, 'founder directory', 'Zimbabwe tech startups'].join(', '),
   },
   '/directory': {
-    title: 'Meet Your Future Favorite Builder on LINKUP',
-    description: 'Spin the globe and meet founders, engineers, designers, and operators who might complete your startup life. Your person could be one search away.',
+    title: 'Meet Founders, Developers & Builders on LINKUP',
+    description:
+      'Explore the global LINKUP builder directory to connect with startup founders, software developers, designers, and collaborators in Zimbabwe, Africa, and worldwide.',
     canonical: SITE + '/builders',
+    keywords: [...SEO_KEYWORD_GROUPS.linkupAndLinky, 'founder directory'].join(', '),
   },
   '/founder': {
-    title: 'About Tanaka Gaadzikwa — Founder & CEO of LINKUP',
-    description: 'Tanaka Gaadzikwa is a Zimbabwean technology entrepreneur, AI product builder, software developer, Founder & CEO of LINKUP, and Founder of Linky AI, based in Harare, Zimbabwe.',
+    title: 'Tanaka Gaadzikwa — Entrepreneur and Businessman, AI Builder & Founder of LINKUP',
+    description:
+      'Official profile and biography of Tanaka Gaadzikwa, Zimbabwean entrepreneur and businessman, Founder & CEO of LINKUP, AI product builder, and Founder of Linky AI in Harare, Zimbabwe.',
     canonical: SITE + '/founder',
+    keywords: [
+      ...SEO_KEYWORD_GROUPS.identity,
+      ...SEO_KEYWORD_GROUPS.brandAndOpportunities,
+      ...SEO_KEYWORD_GROUPS.aiDevelopment.slice(0, 8),
+    ].join(', '),
     ogImage: 'https://i.ibb.co/pvvN63sV/20260526-181511.webp',
     ogType: 'profile',
   },
   '/about': {
-    title: 'About Tanaka Gaadzikwa — Founder & CEO of LINKUP',
-    description: 'Tanaka Gaadzikwa is a Zimbabwean technology entrepreneur, AI product builder, software developer, Founder & CEO of LINKUP, and Founder of Linky AI, based in Harare, Zimbabwe.',
+    title: 'Tanaka Gaadzikwa — Entrepreneur and Businessman, AI Builder & Founder of LINKUP',
+    description:
+      'Official profile and biography of Tanaka Gaadzikwa, Zimbabwean entrepreneur and businessman, Founder & CEO of LINKUP, AI product builder, and Founder of Linky AI in Harare, Zimbabwe.',
     canonical: SITE + '/founder',
+    keywords: [...SEO_KEYWORD_GROUPS.identity, ...SEO_KEYWORD_GROUPS.brandAndOpportunities].join(', '),
     ogImage: 'https://i.ibb.co/pvvN63sV/20260526-181511.webp',
     ogType: 'profile',
   },
+  '/linkup': {
+    title: 'LINKUP — AI-Powered Co-Founder Matching & Startup Networking Platform',
+    description:
+      'LINKUP is an AI-powered networking and co-founder matching platform founded by Tanaka Gaadzikwa in Harare, Zimbabwe, connecting founders, developers, and designers with Linky AI.',
+    canonical: SITE + '/linkup',
+    keywords: [...SEO_KEYWORD_GROUPS.linkupAndLinky, ...SEO_KEYWORD_GROUPS.startupsAndAfrica.slice(0, 12)].join(', '),
+  },
+  '/linky-ai': {
+    title: 'Linky AI — Intelligent AI Matchmaking Assistant for LINKUP',
+    description:
+      'Linky AI is an AI matchmaking and networking assistant built by Tanaka Gaadzikwa using Large Language Models, Google Gemini AI, and autonomous AI agent workflows for founder discovery.',
+    canonical: SITE + '/linky-ai',
+    keywords: [
+      'Linky AI',
+      'Linky AI assistant',
+      'Linky AI matchmaking',
+      ...SEO_KEYWORD_GROUPS.aiDevelopment.slice(0, 16),
+    ].join(', '),
+  },
+  '/linky': {
+    title: 'Linky AI — Intelligent AI Matchmaking Assistant for LINKUP',
+    description:
+      'Linky AI is an AI matchmaking and networking assistant built by Tanaka Gaadzikwa using Large Language Models, Google Gemini AI, and autonomous AI agent workflows for founder discovery.',
+    canonical: SITE + '/linky-ai',
+    keywords: 'Linky AI, AI matchmaking assistant, Tanaka Gaadzikwa, LINKUP',
+  },
+  '/projects': {
+    title: 'Tanaka Gaadzikwa Projects — LINKUP, Linky AI & Technology Ventures',
+    description:
+      'AI products, business ventures, and software portfolio of Zimbabwean entrepreneur and businessman Tanaka Gaadzikwa: LINKUP, Linky AI, full-stack web and mobile platforms, and GitHub work.',
+    canonical: SITE + '/projects',
+    keywords: [
+      'Tanaka Gaadzikwa projects',
+      'Tanaka Gaadzikwa portfolio',
+      'Entrepreneur and businessman',
+      ...SEO_KEYWORD_GROUPS.softwareEngineering,
+      ...SEO_KEYWORD_GROUPS.aiDevelopment.slice(0, 10),
+    ].join(', '),
+  },
+  '/portfolio': {
+    title: 'Tanaka Gaadzikwa Projects — LINKUP, Linky AI & Technology Ventures',
+    description:
+      'AI products, business ventures, and software portfolio of Zimbabwean entrepreneur and businessman Tanaka Gaadzikwa: LINKUP, Linky AI, full-stack web and mobile platforms, and GitHub work.',
+    canonical: SITE + '/projects',
+    keywords: 'Tanaka Gaadzikwa projects, Tanaka Gaadzikwa portfolio, entrepreneur and businessman Zimbabwe',
+  },
   '/faq': {
-    title: 'Before You Meet Your Person — LINKUP FAQ',
-    description: 'How will you meet your co-founder? What happens when you match? Get answers about Linky, verification, messaging, pricing, privacy, and finding your person.',
+    title: 'FAQ — Tanaka Gaadzikwa, LINKUP, Linky AI & AI Startups in Africa',
+    description:
+      'Answers about Tanaka Gaadzikwa, LINKUP, Linky AI, AI-powered co-founder matchmaking, building AI startups in Zimbabwe and Africa, and partnership contacts.',
     canonical: SITE + '/faq',
+    keywords: [
+      'Who is Tanaka Gaadzikwa',
+      'What is LINKUP',
+      'What is Linky AI',
+      'Startup Cupid',
+      'The Minister of AI',
+      ...SEO_KEYWORD_GROUPS.startupsAndAfrica.slice(0, 10),
+    ].join(', '),
   },
 };
 
@@ -89,12 +184,15 @@ export function SeoRoute() {
     const title = meta ? meta.title : 'Page not found | LINKUP';
     const description = meta
       ? meta.description
-      : 'This page ghosted you, but your future co-founder did not. Browse builders, explore LINKUP, or go meet your person instead.';
+      : 'This page could not be found. Explore LINKUP, Linky AI, Tanaka Gaadzikwa, or browse active builders instead.';
     const canonical = meta ? meta.canonical : SITE + '/';
 
     document.title = title;
     const desc = document.querySelector('meta[name="description"]');
     if (desc) desc.setAttribute('content', description);
+    if (meta?.keywords) {
+      setMetaTag('name', 'keywords', meta.keywords);
+    }
     const canon = document.querySelector('link[rel="canonical"]');
     if (canon) canon.setAttribute('href', canonical);
     let robots = document.querySelector('meta[name="robots"]');
@@ -219,10 +317,11 @@ export function SeoRoute() {
             '@type': 'ProfilePage',
             '@id': `${SITE}/founder#profile-entity`,
             url: `${SITE}/founder`,
-            name: 'Tanaka Gaadzikwa — Founder & CEO of LINKUP',
-            description: 'Public Knowledge Profile and verified biography of Tanaka Gaadzikwa, Zimbabwean technology entrepreneur, AI product builder, software developer, Founder & CEO of LINKUP, and Founder of Linky AI, based in Harare, Zimbabwe.',
+            name: 'Tanaka Gaadzikwa — Entrepreneur and businessman, Founder & CEO of LINKUP',
+            description:
+              'Public Knowledge Profile and verified biography of Tanaka Gaadzikwa, Zimbabwean entrepreneur and businessman, Founder & CEO of LINKUP, AI product builder, and Founder of Linky AI, based in Harare, Zimbabwe.',
             dateCreated: '2026-08-12T00:00:00Z',
-            dateModified: '2026-11-27T00:00:00Z',
+            dateModified: '2026-11-30T00:00:00Z',
             mainEntity: { '@id': `${SITE}/#tanaka-gaadzikwa` },
             about: { '@id': `${SITE}/#tanaka-gaadzikwa` },
             primaryImageOfPage: { '@id': `${SITE}/#image-tanaka-1` },
@@ -233,7 +332,8 @@ export function SeoRoute() {
             '@type': 'ImageGallery',
             '@id': `${SITE}/founder#gallery`,
             name: 'Tanaka Gaadzikwa Official Press & Founder Image Gallery',
-            description: 'Official photos, portraits, and startup press graphics of Tanaka Gaadzikwa (Tanaka Prince Gaadzikwa), Founder & CEO of LINKUP in Harare, Zimbabwe.',
+            description:
+              'Official photos, portraits, and startup press graphics of Tanaka Gaadzikwa (Tanaka Prince Gaadzikwa), Founder & CEO of LINKUP in Harare, Zimbabwe.',
             url: `${SITE}/founder`,
             about: { '@id': `${SITE}/#tanaka-gaadzikwa` },
             author: { '@id': `${SITE}/#tanaka-gaadzikwa` },
@@ -249,7 +349,7 @@ export function SeoRoute() {
                 name: 'Who is Tanaka Gaadzikwa?',
                 acceptedAnswer: {
                   '@type': 'Answer',
-                  text: 'Tanaka Gaadzikwa is a Zimbabwean technology entrepreneur, AI product builder, software developer, Founder & CEO of LINKUP, and Founder of Linky AI, based in Harare, Zimbabwe. He is also known as Startup Cupid and The Minister of AI, and is a Scout at LvlUp Ventures (subject to confirmation).',
+                  text: 'Tanaka Gaadzikwa is a Zimbabwean entrepreneur and businessman, Founder & CEO of LINKUP, AI product builder, and Founder of Linky AI, based in Harare, Zimbabwe. He is also known as Startup Cupid and The Minister of AI, and is a Scout at LvlUp Ventures (subject to confirmation).',
                 },
               },
               {
@@ -302,6 +402,85 @@ export function SeoRoute() {
       if (!existingFounderLd) document.head.appendChild(script);
     } else if (existingFounderLd) {
       existingFounderLd.remove();
+    }
+
+    const existingEntityLd = document.getElementById('linkup-dynamic-entity-ld');
+    if (['/linkup', '/linky-ai', '/linky', '/projects', '/portfolio'].includes(path)) {
+      let entityGraph: unknown[] = [];
+      if (path === '/linkup') {
+        entityGraph = [
+          {
+            '@type': 'WebPage',
+            '@id': `${SITE}/linkup#page`,
+            url: `${SITE}/linkup`,
+            name: 'LINKUP — AI-Powered Networking & Co-Founder Matching Platform',
+            about: { '@id': `${SITE}/#organization` },
+            mainEntity: { '@id': `${SITE}/#app` },
+            author: { '@id': `${SITE}/#tanaka-gaadzikwa` },
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+              { '@type': 'ListItem', position: 2, name: 'LINKUP', item: `${SITE}/linkup` },
+            ],
+          },
+        ];
+      } else if (path === '/linky-ai' || path === '/linky') {
+        entityGraph = [
+          {
+            '@type': 'WebPage',
+            '@id': `${SITE}/linky-ai#page`,
+            url: `${SITE}/linky-ai`,
+            name: 'Linky AI — Intelligent Matchmaking Assistant for LINKUP',
+            about: { '@id': `${SITE}/#linky-ai` },
+            mainEntity: { '@id': `${SITE}/#linky-ai` },
+            author: { '@id': `${SITE}/#tanaka-gaadzikwa` },
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+              { '@type': 'ListItem', position: 2, name: 'Linky AI', item: `${SITE}/linky-ai` },
+            ],
+          },
+        ];
+      } else {
+        entityGraph = [
+          {
+            '@type': 'CollectionPage',
+            '@id': `${SITE}/projects#page`,
+            url: `${SITE}/projects`,
+            name: 'Tanaka Gaadzikwa — AI & Software Development Projects',
+            author: { '@id': `${SITE}/#tanaka-gaadzikwa` },
+            mainEntity: {
+              '@type': 'ItemList',
+              numberOfItems: PROJECTS_PORTFOLIO.length,
+              itemListElement: PROJECTS_PORTFOLIO.map((p, idx) => ({
+                '@type': 'ListItem',
+                position: idx + 1,
+                name: p.name,
+                description: p.tagline,
+                url: p.primaryUrl,
+              })),
+            },
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+              { '@type': 'ListItem', position: 2, name: 'Projects', item: `${SITE}/projects` },
+            ],
+          },
+        ];
+      }
+      const script = existingEntityLd || document.createElement('script');
+      script.id = 'linkup-dynamic-entity-ld';
+      script.setAttribute('type', 'application/ld+json');
+      script.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': entityGraph });
+      if (!existingEntityLd) document.head.appendChild(script);
+    } else if (existingEntityLd) {
+      existingEntityLd.remove();
     }
   }, [pathname]);
   return null;

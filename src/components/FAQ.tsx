@@ -4,23 +4,39 @@ import { Plus, Minus } from 'lucide-react';
 
 const faqCategories = [
   {
-    category: "Founder & Leadership",
+    category: "Tanaka Gaadzikwa, AI & African Startups",
     questions: [
       { 
-        q: "Who is the person determined to find your co-founder?",
-        a: "Tanaka Gaadzikwa is a Zimbabwean technology entrepreneur, AI product builder, software developer, Founder & CEO of LINKUP, and Founder of Linky AI based in Harare, Zimbabwe. Known as the 'Startup Cupid' and 'The Minister of AI', he built LINKUP to help founders, developers, designers, and ambitious builders discover valuable connections and opportunities."
+        q: "Who is Tanaka Gaadzikwa and what is he known for?",
+        a: "Tanaka Gaadzikwa (Tanaka Prince Gaadzikwa) is a Zimbabwean entrepreneur and businessman, Founder & CEO of LINKUP, AI product builder, and Founder of Linky AI based in Harare, Zimbabwe. Known as Startup Cupid and The Minister of AI, he is recognized for founding LINKUP independently, launching it on Google Play, building a community of 77+ active founders, growing ~2,500 LinkedIn followers, advocating for overlooked emerging-market founders, and receiving an invitation to speak at PromptHall's November 2026 virtual seminar."
       },
       { 
-        q: "So LINKUP finds your missing piece?",
-        a: "Yes. LINKUP and its AI matchmaking assistant, Linky AI, help developers, designers, founders, and students meet co-founders, technical partners, and collaborators who complement their skills. You bring the idea; we help you find the person who makes it stronger."
+        q: "Who founded LINKUP and who created Linky AI?",
+        a: "LINKUP (https://linkupbuild.com) and its AI matchmaking assistant, Linky AI, were both founded independently by Zimbabwean entrepreneur and businessman Tanaka Gaadzikwa in Harare, Zimbabwe."
       },
       { 
-        q: "Want to say hi to Tanaka or start something together?",
-        a: "Go say hi. Reach Tanaka on WhatsApp at 0780011810 (+263780011810), LinkedIn at https://www.linkedin.com/in/tanaka-gaadzikwa-a7bb1335b/, Telegram at @tanaka_93, or email tanakaprince49@gmail.com. Great partnerships have started with less courage than that."
+        q: "What are LINKUP and Linky AI?",
+        a: "LINKUP is an AI-powered networking and co-founder matching platform designed for founders, software developers, designers, and ambitious builders. Linky AI is its intelligent matchmaking assistant that uses AI agents and natural language understanding to help builders discover compatible co-founders, collaborators, and startup opportunities."
+      },
+      { 
+        q: "Who are the Startup Cupid and The Minister of AI?",
+        a: "Startup Cupid and The Minister of AI are recognizable titles and nicknames associated with Tanaka Gaadzikwa for his work pairing startup co-founders on LINKUP and building practical AI products and AI automation workflows."
+      },
+      { 
+        q: "How is AI changing networking and helping founders find co-founders?",
+        a: "Instead of relying on cold DMs or geographic luck, AI-powered matchmaking evaluates complementary engineering, design, and business skills alongside active shipping momentum to introduce compatible startup collaborators through warm double opt-in conversations."
+      },
+      { 
+        q: "How are AI startups and technology products being built in Zimbabwe and Africa?",
+        a: "Young African innovators and builders in Harare, Zimbabwe and across the continent are using full-stack web and mobile engineering, cloud infrastructure, and Large Language Models (such as Google Gemini AI) to ship global software products and AI startups from emerging markets without being limited by geography."
+      },
+      { 
+        q: "How can founders, partners, or media contact Tanaka Gaadzikwa?",
+        a: "For collaborations, startup partnerships, speaking engagements, interviews, or press inquiries, visit https://tanakagaadzikwa.com, connect on LinkedIn (https://www.linkedin.com/in/tanaka-gaadzikwa-a7bb1335b/), follow GitHub (https://github.com/tanakaprince49-cell/), message WhatsApp (+263780011810) or Telegram (@tanaka_93), or email tanakaprince49@gmail.com."
       },
       {
         q: "How does your future person discover you?",
-        a: "Turn on Public Discovery and your name, bio, skills, location, and collaboration interests can appear in the public builder directory. Hidden, stealth, and deleted profiles stay excluded. Linky and the mobile and web apps give your future person even more ways to find you."
+        a: "Turn on Public Discovery and your name, bio, skills, location, and collaboration interests can appear in the public builder directory. Hidden, stealth, and deleted profiles stay excluded. Linky AI and the mobile and web apps give collaborators even more ways to find you."
       }
     ]
   },

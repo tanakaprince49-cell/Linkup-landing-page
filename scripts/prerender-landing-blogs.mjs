@@ -351,5 +351,109 @@ if (fs.existsSync(distIndexPath)) {
     fs.mkdirSync(postOutDir, { recursive: true });
     fs.writeFileSync(path.join(postOutDir, 'index.html'), postHtml, 'utf8');
   }
-  console.log(`Prerendered /blog hub + ${LANDING_BLOGS.length} static SEO articles into dist/blog/`);
+
+  // 5. Prerender dedicated identity & product entity pages (/founder, /linkup, /linky-ai, /projects)
+  const entityPages = [
+    {
+      slug: 'founder',
+      title: 'Tanaka Gaadzikwa — Entrepreneur and Businessman, AI Builder & Founder of LINKUP',
+      description:
+        'Official profile and biography of Tanaka Gaadzikwa, Zimbabwean entrepreneur and businessman, Founder & CEO of LINKUP, AI product builder, and Founder of Linky AI in Harare, Zimbabwe.',
+      keywords:
+        'Tanaka Gaadzikwa, Tanaka Prince Gaadzikwa, Entrepreneur and businessman, Tanaka Gaadzikwa entrepreneur and businessman, Zimbabwean entrepreneur and businessman, Tanaka Gaadzikwa Zimbabwe, Tanaka Gaadzikwa Harare, Tanaka Gaadzikwa entrepreneur, Tanaka Gaadzikwa businessman, Tanaka Gaadzikwa founder, Tanaka Gaadzikwa AI builder, Startup Cupid, The Minister of AI, LINKUP, Linky AI',
+      canonical: `${SITE}/founder`,
+      ogType: 'profile',
+      ogImage: 'https://i.ibb.co/pvvN63sV/20260526-181511.webp',
+      ogImageAlt: 'Tanaka Gaadzikwa — Zimbabwean entrepreneur and businessman, Founder & CEO of LINKUP',
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'ProfilePage',
+        url: `${SITE}/founder`,
+        name: 'Tanaka Gaadzikwa — Entrepreneur and businessman, Founder & CEO of LINKUP',
+        mainEntity: { '@id': `${SITE}/#tanaka-gaadzikwa` },
+        about: { '@id': `${SITE}/#tanaka-gaadzikwa` },
+      },
+      html: `<main><section><h1>Tanaka Gaadzikwa — Entrepreneur and Businessman, AI Builder &amp; Founder of LINKUP</h1><p>Tanaka Gaadzikwa is a Zimbabwean entrepreneur and businessman, Founder &amp; CEO of LINKUP, AI product builder, and Founder of Linky AI based in Harare, Zimbabwe. Known as Startup Cupid and The Minister of AI.</p><h2>Notable Milestones</h2><ul><li>Founded and developed LINKUP independently and launched on Google Play</li><li>Built Linky AI matchmaking assistant and a community of 77+ active founders</li><li>Built an audience of approximately 2,500 LinkedIn followers</li><li>Invited to speak at PromptHall November 2026 virtual seminar</li></ul><h2>Official Profiles</h2><p><a href="https://tanakagaadzikwa.com">Official Website</a> • <a href="https://www.linkedin.com/in/tanaka-gaadzikwa-a7bb1335b/">LinkedIn</a> • <a href="https://github.com/tanakaprince49-cell/">GitHub</a> • <a href="/linkup">LINKUP</a> • <a href="/linky-ai">Linky AI</a> • <a href="/projects">Projects</a></p></section></main>`,
+    },
+    {
+      slug: 'linkup',
+      title: 'LINKUP — AI-Powered Co-Founder Matching & Startup Networking Platform',
+      description:
+        'LINKUP is an AI-powered networking and co-founder matching platform founded by Tanaka Gaadzikwa in Harare, Zimbabwe, connecting founders, developers, and designers with Linky AI.',
+      keywords:
+        'LINKUP, LINKUP app, LINKUP founder, LINKUP CEO, Tanaka Gaadzikwa LINKUP, AI networking platform, AI-powered networking platform, founder matchmaking, co-founder matching platform, find a co-founder, LINKUP Zimbabwe, LINKUP Africa',
+      canonical: `${SITE}/linkup`,
+      ogType: 'website',
+      ogImage: `${SITE}/images/logo.png`,
+      ogImageAlt: 'LINKUP — AI-powered networking platform founded by Tanaka Gaadzikwa',
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        url: `${SITE}/linkup`,
+        name: 'LINKUP — AI-Powered Networking Platform',
+        about: { '@id': `${SITE}/#organization` },
+        mainEntity: { '@id': `${SITE}/#app` },
+      },
+      html: `<main><section><h1>LINKUP — AI-Powered Co-Founder Matching &amp; Networking by Tanaka Gaadzikwa</h1><p>Founded by Zimbabwean entrepreneur and businessman Tanaka Gaadzikwa in Harare, Zimbabwe, LINKUP connects startup founders, developers, designers, and ambitious builders through AI-powered matchmaking and Linky AI.</p><p><a href="/linky-ai">Linky AI</a> • <a href="/founder">About Tanaka Gaadzikwa</a> • <a href="/projects">Projects</a></p></section></main>`,
+    },
+    {
+      slug: 'linky-ai',
+      title: 'Linky AI — Intelligent AI Matchmaking Assistant for LINKUP',
+      description:
+        'Linky AI is an AI matchmaking and networking assistant built by Tanaka Gaadzikwa using Large Language Models, Google Gemini AI, and autonomous AI agent workflows for founder discovery.',
+      keywords:
+        'Linky AI, Linky artificial intelligence, Linky AI assistant, Linky AI matchmaking, AI matchmaking assistant, AI networking assistant, AI agents, AI automation, Google Gemini AI, Large Language Models, Tanaka Gaadzikwa',
+      canonical: `${SITE}/linky-ai`,
+      ogType: 'website',
+      ogImage: `${SITE}/images/showcase/linky-ai-chat.webp`,
+      ogImageAlt: 'Linky AI — AI matchmaking assistant inside LINKUP',
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        url: `${SITE}/linky-ai`,
+        name: 'Linky AI — AI Matchmaking Assistant',
+        about: { '@id': `${SITE}/#linky-ai` },
+        mainEntity: { '@id': `${SITE}/#linky-ai` },
+      },
+      html: `<main><section><h1>Linky AI — Intelligent AI Matchmaking Assistant Created by Tanaka Gaadzikwa</h1><p>Linky AI is LINKUP's AI networking and co-founder matchmaking assistant, powered by Google Gemini AI, Large Language Models, and autonomous AI agent workflows to connect startup founders, engineers, and designers.</p><p><a href="/linkup">LINKUP Platform</a> • <a href="/founder">About Tanaka Gaadzikwa</a> • <a href="/projects">Projects</a></p></section></main>`,
+    },
+    {
+      slug: 'projects',
+      title: 'Tanaka Gaadzikwa Projects — LINKUP, Linky AI & Technology Ventures',
+      description:
+        'AI products, business ventures, and software portfolio of Zimbabwean entrepreneur and businessman Tanaka Gaadzikwa: LINKUP, Linky AI, full-stack web and mobile platforms, and GitHub work.',
+      keywords:
+        'Tanaka Gaadzikwa projects, Tanaka Gaadzikwa portfolio, Entrepreneur and businessman, full-stack developer, React Native developer, React developer, TypeScript developer, Node.js developer, Firebase development, AI automation',
+      canonical: `${SITE}/projects`,
+      ogType: 'website',
+      ogImage: `${SITE}/images/logo.png`,
+      ogImageAlt: 'Tanaka Gaadzikwa ventures, AI products, and software projects',
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        url: `${SITE}/projects`,
+        name: 'Tanaka Gaadzikwa — AI & Technology Ventures Portfolio',
+        author: { '@id': `${SITE}/#tanaka-gaadzikwa` },
+      },
+      html: `<main><section><h1>Tanaka Gaadzikwa — AI Products, Business Ventures &amp; Software Portfolio</h1><p>AI products, business ventures, and web and mobile platforms founded by Zimbabwean entrepreneur and businessman Tanaka Gaadzikwa in Harare, Zimbabwe: LINKUP, Linky AI, LINKUP Web Platform &amp; Founder Journal, and open-source GitHub builds.</p><p><a href="/linkup">LINKUP</a> • <a href="/linky-ai">Linky AI</a> • <a href="/founder">Founder Biography</a></p></section></main>`,
+    },
+  ];
+
+  for (const page of entityPages) {
+    const outDir = path.join(root, 'dist', page.slug);
+    fs.mkdirSync(outDir, { recursive: true });
+    const rendered = buildHeadCustomizedHtml({
+      title: page.title,
+      description: page.description,
+      keywords: page.keywords,
+      canonicalUrl: page.canonical,
+      ogType: page.ogType,
+      ogImage: page.ogImage,
+      ogImageAlt: page.ogImageAlt,
+      jsonLdObject: page.jsonLd,
+      prerenderedRootHtml: page.html,
+    });
+    fs.writeFileSync(path.join(outDir, 'index.html'), rendered, 'utf8');
+  }
+  console.log(`Prerendered /blog hub + ${LANDING_BLOGS.length} static SEO articles + ${entityPages.length} entity pages into dist/`);
 }

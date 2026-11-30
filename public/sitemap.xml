@@ -322,8 +322,26 @@
   </url>
   <url>
     <loc>https://www.linkupbuild.com/about</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://www.linkupbuild.com/linkup</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://www.linkupbuild.com/linky-ai</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://www.linkupbuild.com/projects</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
