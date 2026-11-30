@@ -9,7 +9,7 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
           
           {/* Brand Col */}
-          <div className="md:col-span-4 space-y-4">
+          <div className="md:col-span-6 space-y-4">
             <a 
               href="#" 
               onClick={(e) => {
@@ -65,7 +65,7 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Founder & CEO Col */}
-          <div className="md:col-span-5 space-y-4">
+          <div className="md:col-span-6 space-y-4">
             <h4 className="font-mono text-[11px] font-bold text-white uppercase tracking-wider flex items-center gap-2">
               <span>About Founder & CEO</span>
               <span className="px-2 py-0.5 rounded-full bg-[#FBE618]/20 text-[#FBE618] text-[9px] font-bold border border-[#FBE618]/40">
@@ -185,41 +185,14 @@ export const Footer: React.FC = () => {
             </div>
           </div>
 
-          {/* Nav Col - Legal & Quick Links */}
-          <div className="md:col-span-3 space-y-4 md:text-right">
-            <h4 className="font-mono text-[11px] font-bold text-white uppercase tracking-wider">Navigation & Legal</h4>
-            <ul className="space-y-2 text-xs">
-              <li><a href="/blog" className="text-[#FBE618] font-semibold hover:text-white transition-colors">Why Building Alone Is Dangerous (5 Blogs)</a></li>
-              <li><a href="/blog/burnout" className="hover:text-[#FBE618] transition-colors">01. Solo Founder Burnout</a></li>
-              <li><a href="/blog/distribution" className="hover:text-[#FBE618] transition-colors">02. Zero Distribution Risk</a></li>
-              <li><a href="/blog/blindspots" className="hover:text-[#FBE618] transition-colors">03. The Solo Echo Chamber</a></li>
-              <li><a href="/blog/investors" className="hover:text-[#FBE618] transition-colors">04. Why Investors Reject Solo Risk</a></li>
-              <li><a href="/blog/velocity" className="hover:text-[#FBE618] transition-colors">05. Two Founder Velocity</a></li>
-              <li className="pt-1"><a href="/#builders" className="hover:text-[#FBE618] transition-colors">Public Builders Directory</a></li>
-              <li><a href="/founder" className="hover:text-[#FBE618] transition-colors">About Tanaka Gaadzikwa</a></li>
-              <li><a href="/linkup" className="hover:text-[#FBE618] transition-colors">LINKUP AI Networking</a></li>
-              <li><a href="/linky-ai" className="hover:text-[#FBE618] transition-colors">Linky AI Assistant</a></li>
-              <li><a href="/projects" className="hover:text-[#FBE618] transition-colors">Projects &amp; Portfolio</a></li>
-              <li><a href="/features" className="hover:text-[#FBE618] transition-colors">Platform Features</a></li>
-              <li><a href="/faq" className="hover:text-[#FBE618] transition-colors">Frequently Asked Questions</a></li>
-              <li><a href="https://github.com/tanakaprince49-cell/" target="_blank" rel="noopener noreferrer" className="hover:text-[#FBE618] transition-colors">GitHub Portfolio</a></li>
-              <li className="pt-2"><a href="/privacy" className="text-slate-500 hover:text-[#FBE618] transition-colors">Privacy Policy</a></li>
-              <li><a href="/app/data-deletion" className="text-slate-500 hover:text-[#FBE618] transition-colors">Account &amp; Data Deletion</a></li>
-              <li><button type="button" onClick={() => window.dispatchEvent(new Event('linkup:open-privacy-choices'))} className="text-slate-500 hover:text-[#FBE618] transition-colors">Privacy choices</button></li>
-              <li><a href="https://docs.google.com/document/d/1SPu2VZchQfmWQT0gr2QuvmHbiuLpBZX-aFpmVd-ph2E/edit?usp=sharing" target="_blank" rel="noopener noreferrer" className="text-slate-500 hover:text-[#FBE618] transition-colors">Terms of Service</a></li>
-            </ul>
-          </div>
-
         </div>
 
-        {/* Bottom copyright & status row */}
-        <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px]">
-          <div>
-            © 2026 LINKUP. Operated by Tanaka Gaadzikwa (Harare, Zimbabwe). All rights reserved.
-          </div>
-          <div className="flex items-center gap-2 text-slate-400">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span>Matchmaking Live • linkupbuild.com</span>
+        {/* Bottom copyright & legal row */}
+        <div className="pt-8 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px]">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span>© 2026 LINKUP. Operated by Tanaka Gaadzikwa (Harare, Zimbabwe). All rights reserved.</span>
+            <a href="/privacy" className="text-slate-500 hover:text-[#FBE618] transition-colors">Privacy Policy</a>
+            <button type="button" onClick={() => window.dispatchEvent(new Event('linkup:open-privacy-choices'))} className="text-slate-500 hover:text-[#FBE618] transition-colors">Privacy choices</button>
           </div>
         </div>
 
